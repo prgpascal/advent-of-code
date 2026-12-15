@@ -2,6 +2,7 @@
 # Created by https://www.toptal.com/developers/gitignore/api/vscode,python
 
 # CUSTOM
+.DS_STORE
 
 ### Python ###
 # Byte-compiled / optimized / DLL files

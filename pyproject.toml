@@ -1,20 +1,24 @@
-[tool.poetry]
+[project]
 name = "advent-of-code"
 version = "1.0.0"
-description = "Memories of Advent of Code"
-authors = ["prgpascal <leschiutta.ricc@gmail.com>"]
-packages = [
-    { include = "utils" },
+requires-python = ">=3.15"
+dependencies = [
+    "watchdog>=7.1.0",
+    "numpy>=2.0",
+    "print-tree2>=0.9.10",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-watchdog = "^2.1.9"
-argparse = "^1.4.0"
-numpy = "^1.23.4"
-print-tree2 = "^0.9.10"
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+    "pylint>=3.3",
+    "black>=25.0",
+    "pytest>=8.0",
+]
 
-[tool.poetry.dev-dependencies]
-flake8 = "^5.0.4"
-pylint = "^2.15.5"
-black = "^22.10.0"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["utils"]

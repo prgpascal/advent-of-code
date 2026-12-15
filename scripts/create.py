@@ -41,13 +41,13 @@ def generate():
     year_dir = create_dir(root_path, year)
     day_dir = create_dir(year_dir, day)
 
-    teplate_input_file = os.path.join(root_path, "utils", "template.py")
+    template_input_file = os.path.join(root_path, "utils", "template.py")
     output_filename = "solution.py"
     template_output_file = os.path.join(str(day_dir), output_filename)
     if exists(template_output_file):
         print_file_exists_error(output_filename)
     else:
-        copyfile(teplate_input_file, template_output_file)
+        copyfile(template_input_file, template_output_file)
         create_empty_file(day_dir, "input.txt")
         create_empty_file(day_dir, "output.txt")
         print("DONE. Good luck!")

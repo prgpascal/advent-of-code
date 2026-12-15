@@ -1,5 +1,5 @@
 # advent-of-code
-![Python version](https://img.shields.io/badge/python-3.10-blue)
+![Python version](https://img.shields.io/badge/python-3.15-blue)
 
 My solutions to the challanges of the [Advent of Code](https://adventofcode.com) 🎅🎄💻
 - [2023](https://adventofcode.com/2023)

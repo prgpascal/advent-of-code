@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from functools import reduce
 from utils.analysis import clock
 from utils.data_structures import Point
-from utils.io import create_matrix, write_output, print_matrix
+from utils.io import create_matrix, write_output, print_matrix, read_matrix
 from math import prod
 
 

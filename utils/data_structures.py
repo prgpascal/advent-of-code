@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from enum import Enum
 from typing import Optional
 
 
@@ -44,3 +45,16 @@ class Point:
         if self.z is None:
             return iter((self.x, self.y))
         return iter((self.x, self.y, self.z))
+
+
+class Dir(Enum):
+    U = "UP"
+    D = "DOWN"
+    R = "RIGHT"
+    L = "LEFT"
+    X = "UNDEFINED"
+
+
+DIR_POINT = {Dir.U: (-1, 0), Dir.D: (1, 0), Dir.R: (0, 1), Dir.L: (0, -1)}
+POINT_DIR = {(-1, 0): Dir.U, (1, 0): Dir.D, (0, 1): Dir.R, (0, -1): Dir.L}
+REVERSE_DIR = {Dir.U: Dir.D, Dir.D: Dir.U, Dir.R: Dir.L, Dir.L: Dir.R}

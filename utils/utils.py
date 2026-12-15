@@ -1,23 +1,41 @@
 from math import inf
-from utils.data_structures import Point
+from typing import Collection
+from utils.data_structures import DIR_POINT, Dir, Point
 from math import gcd
 import time
 
 INFINITY = inf
 
 
-def get_adjacent_positions(x: int, y: int, matrix) -> set[tuple[int, int]]:
-    """"Given a list and a cell (expressed as "i" and "j" coordinates) returns the coordinates of all adjacent cells"""
+def find_item_position(matrix, item) -> tuple:
+    for i in range(len(matrix)):
+        for j in range(len(matrix[0])):
+            if matrix[i][j] == item:
+                return (i, j)
+
+    raise Exception("Item not found")
+
+
+def get_adjacent_positions(
+    x: int, y: int, matrix, diagonal=True
+) -> set[tuple[int, int]]:
+    """ "Given a list and a cell (expressed as "i" and "j" coordinates) returns the coordinates of all adjacent cells"""
     all_adjacent_positions = [
-        (x - 1, y - 1),
         (x - 1, y),
-        (x - 1, y + 1),
         (x, y - 1),
         (x, y + 1),
-        (x + 1, y - 1),
         (x + 1, y),
-        (x + 1, y + 1),
     ]
+    if diagonal:
+        all_adjacent_positions.extend(
+            [
+                (x - 1, y - 1),
+                (x - 1, y + 1),
+                (x + 1, y - 1),
+                (x + 1, y + 1),
+            ]
+        )
+
     return {
         point
         for point in all_adjacent_positions
@@ -46,6 +64,12 @@ def tuple_to_point(t) -> Point:
     if len(t) > 2:
         z = t[2]
     return Point(x, y, z)
+
+
+def is_valid_point(point: Point, matrix, not_accepted_chars: Collection[str]):
+    if not (0 <= point.x < len(matrix) and 0 <= point.y < len(matrix[0])):
+        return False
+    return matrix[point.x][point.y] not in not_accepted_chars
 
 
 def hex_to_int(hex: str):
@@ -83,3 +107,8 @@ def hamming_distance(s1: str, s2: str):
 
 def get_current_time_millis():
     return round(time.time() * 1000)
+
+
+def is_reversed_direction(direction_1: Dir, direction_2: Dir):
+    x, y = DIR_POINT[direction_2]
+    return DIR_POINT[direction_1] == (-x, -y)
