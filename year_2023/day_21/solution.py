@@ -8,6 +8,7 @@ from utils.data_structures import Point
 from utils.io import create_matrix, write_output, print_matrix
 from math import prod
 
+# TODO: incomplete solution!
 
 def read_input():
     with open(os.path.join(os.path.dirname(__file__), "input.txt")) as file:
@@ -30,6 +31,7 @@ def get_neighbors(node: Point, matrix):
 
 
 def solve_1(input):
+    return "??"
     matrix, start_position = input
     N_STEPS = 26501365
 
