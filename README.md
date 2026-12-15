@@ -1,7 +1,8 @@
 # advent-of-code
 ![Python version](https://img.shields.io/badge/python-3.15-blue)
 
-My solutions to the challanges of the [Advent of Code](https://adventofcode.com) 🎅🎄💻
+My solutions to the challenges of the [Advent of Code](https://adventofcode.com) 🎅🎄💻
+- [2026](https://adventofcode.com/2026)
 - [2023](https://adventofcode.com/2023)
 - [2022](https://adventofcode.com/2022)
 - [2021](https://adventofcode.com/2021)
@@ -12,44 +13,53 @@ My solutions to the challanges of the [Advent of Code](https://adventofcode.com)
 ## How to
 
 ### Install the project
+Requires [uv](https://docs.astral.sh/uv/). From the repository root:
 
-#### Using Poetry
-- `poetry install`
+```sh
+uv sync
+```
+
+Run all the commands below from the repository root.
 
 ### Create a solution
-Type `python scripts/create.py [year] [day]` to generate a new directory with a useful starter template.
+Type `uv run scripts/create.py <year> <day>` to generate `year_<year>/day_<NN>/` with a starter `solution.py` (copied from `utils/template.py`) and empty `input.txt` and `output.txt` files. Existing files are never overwritten.
 
-Example: `python scripts/create.py 2021 10`
+Example: `uv run scripts/create.py 2021 10`
 
 Params:
-| name | type | mandatory | why? | 
+| name | type | mandatory | description |
 |---|---|---|---|
-| year | number | yes | It indicates the year |  
-| day | number | yes | It indicates the day | 
-
+| year | number | yes | The year |
+| day | number (1-25) | yes | The day |
 
 ### Run the solution(s)
-Type `python scripts/run.py [year] [day] [--w]` to run one or multiple solutions.
+Type `uv run scripts/run.py [year] [day] [--w]` to run one or more solutions. Each solution prints its two answers and writes them to the `output.txt` file in its folder. The run stops at the first solution that fails.
 
-Example: `python scripts/run.py 2021 15 --w`
+Examples:
+- `uv run scripts/run.py 2021 15`: day 15 of 2021
+- `uv run scripts/run.py 2021`: every day of 2021
+- `uv run scripts/run.py --day 1`: day 1 of every year
+- `uv run scripts/run.py 2021 15 --w`: day 15 of 2021, in watch mode
 
 Params:
-| name | type | mandatory | default | why? | 
+| name | type | mandatory | default | description |
 |---|---|---|---|---|
-| year | number | no | ** | It indicates the year. If not provided, all the years will be considered |  
-| day | number | no | ** | It indicates the day. If not provided, all the days will be considered| 
-| --w | bool | no | False | When `True`, it will be executed in `watch` mode, and the solution(s) will run after each save | 
+| year | number | no | all years | The year. Can also be passed as `--year` |
+| day | number (1-25) | no | all days | The day. Can also be passed as `--day` |
+| --w | flag | no | off | Watch mode: the selected solution(s) run again every time a `.py` or `input.txt` file in the repository is saved |
 
 ### Analyze your solution efficiency
-Inside `utils/analysis` a `clock()` decorator is available to be applied to one or more of the solution's functions. The following optional parameters are accepted:
+`utils/analysis.py` provides a `clock()` decorator that prints how long the decorated function took to run. It accepts the following optional parameters:
 
-| name | type | mandatory | default | why? | 
-|---|---|---|---|--|
-| print_input | bool | False | False | When `True`, the input params are printed near the decorated function |  
-| print_output | bool | False | False | When `False`, the output params are printed near the decorated function | 
-  
+| name | type | default | description |
+|---|---|---|---|
+| print_input | bool | `False` | When `True`, the function's arguments are printed too |
+| print_output | bool | `False` | When `True`, the function's return value is printed too |
+
 Example:
 ```python
+from utils.analysis import clock
+
 @clock(print_output=True)
 def read_input():
     pass

@@ -1,6 +1,7 @@
 import glob
+import subprocess
+import sys
 import time
-from os import system
 
 from watchdog.events import PatternMatchingEventHandler
 from watchdog.observers import Observer
@@ -9,19 +10,36 @@ import argparse
 TIME_THRESHOLD = 1000
 ROOT_DIR = "."
 
+DAYS = range(1, 26)
+
 arg_parser = argparse.ArgumentParser()
-arg_parser.add_argument("year", type=str, help="Selected year", nargs="?", default="**")
-arg_parser.add_argument("day", type=str, help="Selected day", nargs="?", default="**")
-arg_parser.add_argument("--year", type=str, help="Selected year", default="**")
-arg_parser.add_argument("--day", type=str, help="Selected day", default="**")
+arg_parser.add_argument(
+    "year", type=int, nargs="?", help="Selected year (default: all)"
+)
+arg_parser.add_argument(
+    "day",
+    type=int,
+    nargs="?",
+    choices=DAYS,
+    metavar="day",
+    help="Selected day (default: all)",
+)
+arg_parser.add_argument(
+    "--year", dest="year_opt", type=int, metavar="YEAR", help="Selected year"
+)
+arg_parser.add_argument(
+    "--day", dest="day_opt", type=int, choices=DAYS, metavar="DAY", help="Selected day"
+)
 arg_parser.add_argument("--w", action="store_true", help="Run in watch mode")
 args = arg_parser.parse_args()
-year = args.year
-day = args.day
+year = args.year if args.year is not None else args.year_opt
+day = args.day if args.day is not None else args.day_opt
 watch = args.w
 
-input_files = [f for f in glob.glob(f"{ROOT_DIR}/*{year}*/*{day}*/*.py")]
-input_files.sort()
+year_glob = f"year_{year}" if year is not None else "year_*"
+# 2020 folders are named "day-NN", later years "day_NN"
+day_glob = f"day[-_]{day:02d}" if day is not None else "day[-_]*"
+input_files = sorted(glob.glob(f"{ROOT_DIR}/{year_glob}/{day_glob}/*.py"))
 
 current_time = lambda: round(time.time() * 1000)
 run_times = [current_time()]
@@ -33,7 +51,7 @@ def run_files():
     if len(input_files) > 0:
         for file in input_files:
             print(f"Running {file}")
-            error = system(f"python {file}")
+            error = subprocess.run([sys.executable, file], check=False).returncode
             print()
             if error:
                 break
@@ -50,12 +68,13 @@ def on_file_change(event):
 
 
 if __name__ == "__main__":
-    system("clear")
+    print("\033[H\033[2J\033[3J", end="")
     print(args, "\n")
     run_files()
     if watch:
-        patterns = ["*.py", "input.txt"]
-        ignore_patterns = ["*run.py*"]
+        # watchdog matches patterns against the full absolute path, hence "**/"
+        patterns = ["**/*.py", "**/input.txt"]
+        ignore_patterns = ["**/run.py"]
         ignore_directories = False
         case_sensitive = True
         my_event_handler = PatternMatchingEventHandler(
